@@ -98,9 +98,8 @@ testing a x10 smaller pillar.
 
 ### Clamped ends
 
-The clamped pillar exhibited two symmetrical, horizontal shear bands. Tension 
-builds in the middle of the pillar, but fails by shear bands instead of axial 
-splitting.
+The clamped pillar exhibited two symmetrical shear bands after tension builds 
+in the middle of the pillar.
 
 <div align="center">
     <img src="./images/clamped_R60_front.gif" alt="clamped pillar gif front" width="50%"><img src="./images/clamped_R60_left.gif" alt="clamped pillar gif left" width="50%">
