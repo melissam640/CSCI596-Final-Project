@@ -7,7 +7,8 @@ Usage:
          [--crack-a 10] [--crack-tilt 45] [--crack-zc 0.5]
 
 Reference state is frame 0 of each dump (post-NPT, or the start of loading for a finite pillar).
-Frame k is at k x 0.1 % strain (dump every 400 steps x 0.25 fs, erate 1e-5/fs; --strain-per-frame).
+Frame k is at k x 0.1 % strain (dump every 400 steps x 0.25 fs, erate 1e-5/fs; --strain-per-frame),
+plus --strain-offset when the first dump comes after the start of loading.
 Finite pillars (dump header `BOX BOUNDS ss ss ss`, inputs/in.compress_finite) are detected
 automatically: no z minimum image is applied. Per atom and per requested strain:
   eta    von Mises atomic shear strain (Shimizu, Ogata & Li 2007; = OVITO Atomic Strain)
@@ -120,8 +121,8 @@ def coordination(x, elem, a, b, lz, rc):
     return ia, ia[i], ib[j]
 
 
-def analyse(path, strains, rc, spf=STRAIN_PER_FRAME):
-    wanted = [int(round(s / 100 / spf)) for s in strains]
+def analyse(path, strains, rc, spf=STRAIN_PER_FRAME, off=0.0):
+    wanted = [int(round((s / 100 - off) / spf)) for s in strains]
     data, zper = read_frames(path, {0} | set(wanted))
     box0, elem, x0 = data[0]
     lz0 = box0[2, 1] - box0[2, 0] if zper else None
@@ -140,7 +141,7 @@ def analyse(path, strains, rc, spf=STRAIN_PER_FRAME):
         _, ca_i1, _ = coordination(x, elem, "Ca", "O", lz, CAO_CUT)
         cn_ca = np.bincount(ca_i1, minlength=len(x))[ca_idx]
         broken[ca_idx[np.abs(cn_ca - cn_ca0) >= 2]] = 2
-        res.append(dict(frame=k, strain=k * spf, box=box, x=x, eta=eta, zper=zper,
+        res.append(dict(frame=k, strain=off + k * spf, box=box, x=x, eta=eta, zper=zper,
                         d2min=d2min, fzz=fzz, broken=broken,
                         n_sio=int((dsio > SIO_BROKEN).sum())))
     return elem, box0, x0, res
@@ -230,6 +231,8 @@ def main():
     ap.add_argument("--crack-zc", type=float, default=0.5, help="crack center, fraction of Lz (frame 0)")
     ap.add_argument("--strain-per-frame", type=float, default=STRAIN_PER_FRAME,
                     help="engineering strain between consecutive dump frames")
+    ap.add_argument("--strain-offset", type=float, default=0.0,
+                    help="engineering strain at frame 0 (dump not aligned with the start of loading)")
     ap.add_argument("--core", type=float, default=10.0,
                     help="core radius (Å) for the core η / F_zz columns; ~R/2 keeps it comparable across sizes")
     a = ap.parse_args()
@@ -239,7 +242,7 @@ def main():
     for spec in a.runs:
         lab, path = spec.split("=", 1)
         labels.append(lab)
-        runs.append(analyse(path, strains, a.rc, a.strain_per_frame))
+        runs.append(analyse(path, strains, a.rc, a.strain_per_frame, a.strain_offset))
 
     lines = ["# label strain_pct median_eta core_mean_eta core_p99_eta shell_mean_eta "
              "frac_eta_gt_0.2 core_median_Fzz broken_SiO_bonds Si_broken Ca_cn_changed"]

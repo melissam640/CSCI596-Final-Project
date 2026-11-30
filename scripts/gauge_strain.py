@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gauge strain and mid-height bulge of a compressed finite pillar (numpy only).
 
-Usage: python gauge_strain.py traj_compress.lammpstrj OUT.dat [--strain-per-frame 0.001] [--half 2]
+Usage: python gauge_strain.py traj_compress.lammpstrj OUT.dat [--strain-per-frame 0.001] [--strain-offset 0] [--half 2]
 
 Gauge strain = -(relative change of the z distance between the centroids of the atoms that start
 (frame 0) in two thin slabs |z - (z_mid +- L/4)| < half). It measures the pillar's own strain and
@@ -37,6 +37,8 @@ def main():
     ap.add_argument("traj")
     ap.add_argument("out")
     ap.add_argument("--strain-per-frame", type=float, default=1.0e-3)
+    ap.add_argument("--strain-offset", type=float, default=0.0,
+                    help="engineering strain at frame 0 (dump not aligned with the start of loading)")
     ap.add_argument("--half", type=float, default=2.0, help="slab half-thickness (A)")
     a = ap.parse_args()
     rows = []
@@ -52,7 +54,7 @@ def main():
         r = np.hypot(*(m - m.mean(0)).T).mean()
         if k == 0:
             g0, r0 = g, r
-        rows.append((k * a.strain_per_frame, 1 - g / g0, r / r0 - 1))
+        rows.append((a.strain_offset + k * a.strain_per_frame, 1 - g / g0, r / r0 - 1))
         if k % 10 == 0:
             print(f"{100 * rows[-1][0]:5.1f} %  gauge {100 * rows[-1][1]:6.2f} %  "
                   f"bulge {100 * rows[-1][2]:6.2f} %", flush=True)

@@ -6,12 +6,13 @@ platens the pillar interior develops sigma_xx > 0 (a tensile "hotspot") that dri
 
 Usage:
   python stress_map.py OUTDIR LABEL=stress_compress.lammpstrj [LABEL=...]
-         [--strains 2,5,8,10,12,15] [--strain-per-frame 0.005] [--bin 4] [--slab 6]
+         [--strains 2,5,8,10,12,15] [--strain-per-frame 0.005] [--strain-offset 0] [--bin 4] [--slab 6]
          [--vmax 0.05] [--edge 8] [--grip 8] [--no-kscan]
 
 Input: the per-atom stress dump of inputs/in.compress_finite (columns id element x y z
 f_sav[1..6] = time-averaged stress x volume, atm*A^3, LAMMPS sign: positive = tension).
-Frame 0 is the unloaded reference; frame k is at k x strain-per-frame engineering strain.
+Frame 0 is the reference; frame k is at strain-offset + k x strain-per-frame engineering strain
+(strain-offset > 0 when the first dump comes after the start of loading; frame 0 is then preloaded).
 
 Per atom, the change from frame 0 is taken (delta sigma, removes the residual surface stress),
 then binned in a slab: sigma_bin = n_bulk * mean(delta s_i), with n_bulk the bulk-cell number
@@ -232,6 +233,8 @@ def main():
     ap.add_argument("runs", nargs="+", help="LABEL=stress_compress.lammpstrj")
     ap.add_argument("--strains", default="2,5,8,10,12,15", help="percent, for the maps")
     ap.add_argument("--strain-per-frame", type=float, default=0.005)
+    ap.add_argument("--strain-offset", type=float, default=0.0,
+                    help="engineering strain at frame 0 (dump not aligned with the start of loading)")
     ap.add_argument("--bin", type=float, default=4.0, help="bin size (A)")
     ap.add_argument("--slab", type=float, default=6.0, help="slab half-thickness (A)")
     ap.add_argument("--mincount", type=float, default=3.0, help="min mean atoms per bin")
@@ -244,7 +247,9 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     strains = [float(s) for s in a.strains.split(",")]
-    map_frames = {int(round(s / 100 / a.strain_per_frame)): s for s in strains}
+    off, spf = a.strain_offset, a.strain_per_frame
+    frames_wanted = [int(round((s / 100 - off) / spf)) for s in strains]
+    map_frames = {k: round(100 * (off + k * spf), 2) for k in frames_wanted}   # frame -> actual strain (%)
 
     labels, panels, kdata = [], {}, {}
     for spec in a.runs:
@@ -257,7 +262,7 @@ def main():
         for k, box, elem, x, s in read_frames(path, wanted):
             if k == 0:
                 continue
-            eps = k * a.strain_per_frame
+            eps = off + k * spf
             ds, zm, sig_c = run.fields(x, s)
             ue, ve, f, ratio = slab_map(run, x, run.x0, ds, zm, "y", a)
             inn = interior(ue, ve, "y", run, a, x[:, 2].max() - x[:, 2].min())
@@ -269,7 +274,7 @@ def main():
             nopen = int(np.nansum((ratio < OPEN_RATIO) & inn) + np.nansum((ratio2 < OPEN_RATIO) & inn))
             uc = 0.5 * (ue[1:] + ue[:-1])
             vc = 0.5 * (ve[1:] + ve[:-1])
-            nux, nuy = run.nu(x, eps)
+            nux, nuy = run.nu(x, k * spf)   # strain change since frame 0
             # core-averaged profile along z (many atoms per bin -> robust k)
             Lc = x[:, 2].max() - x[:, 2].min()
             rr = np.hypot(x[:, 0] - run.xc, x[:, 1] - run.yc)
@@ -306,7 +311,7 @@ def main():
             print(f"{lab}: apparent Poisson ratio (mid-height, strain <= 2 %): "
                   f"nu_x {np.mean(rows[lo, 13]):.3f}  nu_y {np.mean(rows[lo, 14]):.3f}")
         for r in rows:
-            if np.any(np.isclose(100 * r[0], strains)):
+            if np.any(np.isclose(100 * r[0], list(map_frames.values()), rtol=0, atol=0.006)):
                 print(f"  {100 * r[0]:5.1f} %  sigma_c {r[1]:6.2f} GPa  kcore_xx {100 * r[2]:6.2f} % "
                       f"(z {r[3]:+.0f})  kcore_yy {100 * r[4]:6.2f} %  | slab-bin max k_xx "
                       f"{100 * r[6]:6.2f} % at (x {r[7]:+.0f}, z {r[8]:+.0f})  open bins {int(r[12])}")
