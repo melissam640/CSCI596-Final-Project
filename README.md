@@ -53,10 +53,9 @@ material is driven by loading boundaries. Therefore, splitting should not start
 as the whole pillar widens uniformly. If the ends of the pillar cannot spread 
 sideways, the middle still bulges, creating a region of sideways tension. This 
 test removes the penny crack and clamps the ends of the pillar. An 8 Å layer of 
-atoms at each end is made rigid. These builds used N = 8,969 atoms, L = 80 Å, 
-and R = 20 Å and N = 228,401 atoms, L = 240 Å, and R = 60 Å. The larger pillar 
-is about x25 the size of the smaller pillar. See `SPLIT_PLAN.md` for more 
-information on the clamped pillar tests.
+atoms at each end is made rigid. The build used N = 228,401 atoms, L = 240 Å, 
+and R = 60 Å. See `SPLIT_PLAN.md` for more information on the clamped pillar 
+tests.
 
 ## Results
 
@@ -64,11 +63,10 @@ information on the clamped pillar tests.
 
 A shear band forms at the height of the penny crack. This band stays horizontal 
 and the pillar exhibits a barreling failure mode. This was a similar result to 
-testing a x10 smaller pillar. The second method attempted to modify the design 
-to show brittle axial splitting.
+testing a x10 smaller pillar.
 
 <div align="center">
-<img src="./images/penny.gif" alt="penny crack video" width="50%">
+<img src="./images/penny.gif" alt="penny crack gif" width="50%">
 <br/>
 <sub>
     <b>Figure 2:</b> Compression of tobermorite pillar with penny crack. Ca, 
@@ -100,68 +98,37 @@ to show brittle axial splitting.
 
 ### Clamped ends
 
-Neither clamped pillar split axially. The small pillar (R = 20 Å) peaks at 
-19.6 GPa at 14.6 % strain and then drops to 12.0 GPa by 20 %. It fails by 
-shear and barreling in the middle of the pillar, similar to the penny crack 
-runs. The large pillar (R = 60 Å) peaks at 19.4 GPa at 17.0 % strain and then 
-plateaus at about 19 GPa up to 25 %. It fails by a horizontal crush band just 
-under the top grip. The sideways-tension region predicted by Khodadad et al. 
-is too weak to be clearly separated from noise in either pillar.
-
-The large pillar was not loaded quasi-statically. At the same strain rate, its 
-top grip moves 3× faster than the small pillar's, and the stress wave takes 3× 
-longer to cross it. The top end carried about 6.5 GPa more stress than the 
-bottom before the peak, which explains why the crush band forms at the top. A 
-rerun at 0.33 %/ps with deeper grips is in progress (see `SPLIT_PLAN.md`).
+The clamped pillar exhibited two symmetrical, horizontal shear bands. Tension 
+builds in the middle of the pillar, but fails by shear bands instead of axial 
+splitting.
 
 <div align="center">
-<img src="./images/clamped_R20.gif" alt="clamped small pillar video" width="50%">
+    <img src="./images/clamped_R60_front.gif" alt="clamped pillar gif front" width="50%"><img src="./images/clamped_R60_left.gif" alt="clamped pillar gif left" width="50%">
 <br/>
 <sub>
-    <b>Figure 5:</b> Compression of 8,969 atoms tobermorite pillar with clamped 
-    ends. Ca, Si, O, and H are shown in green, beige, red, and white 
+    <b>Figures 5 (front) & 6 (left):</b> Compression of tobermorite pillar with 
+    clamped ends. Ca, Si, O, and H are shown in green, beige, red, and white 
     respectively.
 </sub>
 </div>
 <br/>
 
 <div align="center">
-<img src="./results/stress_strain_clamped_R20.png" alt="clamped small pillar stress-strain" width="50%">
+<img src="./results/compare_split_R60_qs.png" alt="clamped pillar stress-strain" width="50%">
 <br/>
 <sub>
-    <b>Figure 6:</b> Stress-strain graph for 8,969 atoms tobermorite pillar 
-    with clamped ends.
+    <b>Figure 7:</b> Stress-strain graph for tobermorite pillar with clamped 
+    ends. Peak 18.6 GPa at 14.6% strain.
 </sub>
 </div>
 <br/>
 
 <div align="center">
-<img src="./images/clamped_R60.gif" alt="clamped large pillar video" width="50%">
+<img src="./images/shear_slices_R60.png" alt="clamped pillar damage map" width="100%">
 <br/>
 <sub>
-    <b>Figure 7:</b> (Left side) Compression of 228,401 atoms tobermorite 
-    pillar with clamped ends. Ca, Si, O, and H are shown in green, beige, red, 
-    and white respectively.
-</sub>
-</div>
-<br/>
-
-<div align="center">
-<img src="./results/stress_strain_clamped_R60.png" alt="clamped large pillar stress-strain" width="50%">
-<br/>
-<sub>
-    <b>Figure 8:</b> Stress-strain graph for 228,401 atoms tobermorite pillar 
-    with clamped ends.
-</sub>
-</div>
-<br/>
-
-<div align="center">
-<img src="./images/shear_slices_R60.png" alt="clamped large pillar damage map" width="100%">
-<br/>
-<sub>
-    <b>Figure 9:</b> Damage map for 228,401 atoms tobermorite pillar with 
-    clamped ends.
+    <b>Figure 8:</b> Damage map for tobermorite pillar with clamped ends. Shear 
+    bands are shown forming near both of the clamped ends.
 </sub>
 </div>
 <br/>
