@@ -160,6 +160,20 @@ written to `/scratch1` and can be regenerated.
 
 > H. Manzano et al., *J. Am. Chem. Soc.*, vol. 134, p. 2208, 2012. (ReaxFF Ca/Si/O/H force field)
 
-> M. Khodadad, F. Barthelat, J. D. Clayton, G. Gazonas, and K. Dayal, 
-> "Compressive Splitting in Brittle Solids: The Inverse of Wrinkling in Sheets," 
-> *Physical Review Letters*, vol. 137, no. 19, Nov. 2026. doi: 10.1103/j8x1-hy4t
+> M. Khodadad, F. Barthelat, J. D. Clayton, G. Gazonas, and K. Dayal, "Compressive Splitting in Brittle Solids: The Inverse of Wrinkling in Sheets," *Phys. Rev. Lett.*, vol. 137, no. 19, Nov. 2026. doi: 10.1103/j8x1-hy4t.
+
+> F. Östlund et al., "Brittle-to-ductile transition in uniaxial compression of silicon pillars at room temperature," Adv. Funct. Mater., vol. 19, no. 15, pp. 2439–2444, Aug. 2009, doi: 10.1002/adfm.200900418.
+
+> Z. Yuan, K. Nomura, and A. Nakano, "Core/shell structural transformation and brittle-to-ductile transition in nanowires," Appl. Phys. Lett., vol. 100, no. 15, Art. no. 153116, Apr. 2012, doi: 10.1063/1.3703303.
+
+> A. Aditya et al., "Wrinkles, ridges, Miura-ori, and moiré patterns in MoSe₂ using neural networks," J. Phys. Chem. Lett., vol. 14, no. 7, pp. 1732–1739, Feb. 2023, doi: 10.1021/acs.jpclett.2c03539.
+
+> K. Nomura et al., "Allegro-FM: Toward an equivariant foundation model for exascale molecular dynamics simulations," J. Phys. Chem. Lett., vol. 16, no. 25, pp. 6637–6644, Jun. 2025, doi: 10.1021/acs.jpclett.5c00605.
+
+> I. Kanemasu and S. Ohmura, "Local structure and mechanical properties of 1.1 nm tobermorite under compression and recompression using ab initio molecular dynamics simulations," High Pressure Res., vol. 46, no. 4, pp. 436-444, Apr. 2026, doi: 10.1080/08957959.2026.2660933.
+
+> I. Kanemasu, K. Nomura, and S. Ohmura, "Interatomic-potential dependence and quenching-rate effects on the structure and mechanical anisotropy of amorphous tobermorite," Mater. Res. Express, vol. 13, no. 12, Art. no. 125201, Jun. 2026, doi: 10.1088/2053-1591/ae79fb.
+
+> P. Manjunatha, S. F. Masri, and A. Nakano, "Synthetic crack generation using dynamic programming and elastic deformation to enhance segmentation of concrete and pavement defects," Innov. Infrastruct. Solut., vol. 11, Art. no. 408, Jun. 2026, doi: 10.1007/s41062-026-02792-x.
+
+> P. Manjunatha, S. F. Masri, and A. Nakano, "Graph-based synthetic crack generation via Dijkstra path tracing for concrete and pavement crack segmentation," Autom. Constr., vol. 190, Art. no. 107122, Oct. 2026, doi: 10.1016/j.autcon.2026.107122.
